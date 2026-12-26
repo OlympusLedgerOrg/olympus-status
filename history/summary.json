@@ -11,10 +11,28 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 139,
-    "timeDay": 63,
-    "timeWeek": 129,
-    "timeMonth": 138,
+    "timeDay": 88,
+    "timeWeek": 127,
+    "timeMonth": 137,
     "timeYear": 139,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "Olympus public offline verifier",
+    "url": "https://olympusledgerorg.github.io/Olympus/verify/",
+    "icon": "https://icons.duckduckgo.com/ip3/olympusledgerorg.github.io.ico",
+    "slug": "olympus-public-offline-verifier",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 143,
+    "timeDay": 143,
+    "timeWeek": 143,
+    "timeMonth": 143,
+    "timeYear": 143,
     "dailyMinutesDown": {}
   }
 ]
