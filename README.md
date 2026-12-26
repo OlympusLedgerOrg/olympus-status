@@ -27,34 +27,32 @@ With [Upptime](https://upptime.js.org), you can get your own unlimited and free 
 This section is outside Upptime's auto-generated blocks and won't be
 overwritten by `Setup CI`.
 
-**`GH_PAT` repo secret.** The default `GITHUB_TOKEN` (even with the repo's
-workflow permissions set to read/write) cannot create or update files under
-`.github/workflows/` — that's a hard GitHub restriction, not a permissions
-toggle. `Setup CI` (`update-template`) needs to do exactly that whenever it
-pulls in an upstream Upptime release, so without a real PAT it fails with:
+**Monitoring setup and template maintenance are separate.** The automatic
+Upptime `update-template` operation rewrites files under `.github/workflows/`.
+The GitHub App token cannot do this, as shown by the error about
+`.github/workflows/graphs.yml` without `workflows` permission. Do not widen
+the token for this purpose.
 
-```
-refusing to allow a GitHub App to create or update workflow
-`.github/workflows/graphs.yml` without `workflows` permission
-```
+- `Setup CI` validates the exact two public monitor URLs and the verifier
+  navigation link on pull requests using read-only checkout and no secrets.
+  A successful validation is not an uptime measurement or deployment.
+- On `master` only, Setup also runs the existing real response-time,
+  summary, graph, and static-page generation/deploy steps; it does not
+  rewrite workflows. Ongoing Uptime CI, Static Site CI, Response Time CI,
+  Graphs CI and Summary CI retain their existing schedules.
+- `Update Template CI` checks the published upstream release daily (or on
+  manual dispatch) and reports whether a review is needed. It deliberately
+  does not install or push template changes. The maintainer reviews upstream
+  releases and proposes any generated-workflow changes in a separate PR;
+  preserve the read-only validation and trusted-branch-only publication
+  behavior when updating. This is a local adaptation of Upptime v1.43.13,
+  not an assertion that the latest upstream release is installed.
 
-This does **not** affect the actual monitoring — `Uptime CI`, `Static Site
-CI`, `Response Time CI`, `Graphs CI`, and `Summary CI` only touch
-`api/`, `graphs/`, `history/`, the `gh-pages` branch, and this README, none
-of which need the `workflows` scope. Only the self-update step is blocked.
-
-To fix it: create a fine-grained PAT scoped to this repo only, with
-**Contents** (read/write) and **Workflows** (read/write) permissions (or a
-classic token with `repo` + `workflow` scopes), then:
-
-```bash
-gh secret set GH_PAT --repo OlympusLedgerOrg/olympus-status
-```
-
-`Setup CI` will use it automatically (`secrets.GH_PAT || github.token` in
-every workflow) the next time it runs — trigger it manually via
-`gh workflow run "Setup CI" --repo OlympusLedgerOrg/olympus-status` after
-adding the secret, or wait for the next `.upptimerc.yml` change.
+After merging this monitor configuration, check the master Setup run,
+the next Uptime CI run, actual verifier history under
+`history/olympus-public-offline-verifier.yml`, and the deployed status
+page's verifier monitor and navigation. Do not infer an operational monitor
+from a successful configuration check alone.
 
 **What's monitored.** The [Olympus landing page](https://olympusledgerorg.github.io/Olympus/)
 and [public offline verifier / Build Week demo](https://olympusledgerorg.github.io/Olympus/verify/)
