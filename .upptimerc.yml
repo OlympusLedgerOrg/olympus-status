@@ -2,13 +2,12 @@ owner: OlympusLedgerOrg
 repo: olympus-status
 
 sites:
-  # Olympus is a desktop app (Tauri, Axum bound to 127.0.0.1 only by
-  # design -- see CLAUDE.md) with no hosted API to monitor. The one
-  # confirmed public HTTP endpoint is the GitHub Pages landing page.
-  # Add another entry here if a second public deployment goes live
-  # (e.g. a hosted demo instance).
+  # Monitor only publicly hosted static pages, never a local desktop node.
+  # Availability checks for the verifier do not verify proofs.
   - name: Olympus landing page
     url: https://olympusledgerorg.github.io/Olympus/
+  - name: Olympus public offline verifier
+    url: https://olympusledgerorg.github.io/Olympus/verify/
 
 status-website:
   baseUrl: /olympus-status
@@ -26,3 +25,5 @@ status-website:
       href: https://github.com/$OWNER/$REPO
     - title: Olympus
       href: https://github.com/OlympusLedgerOrg/Olympus
+    - title: Verify proofs
+      href: https://olympusledgerorg.github.io/Olympus/verify/
