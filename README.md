@@ -56,11 +56,12 @@ every workflow) the next time it runs — trigger it manually via
 `gh workflow run "Setup CI" --repo OlympusLedgerOrg/olympus-status` after
 adding the secret, or wait for the next `.upptimerc.yml` change.
 
-**What's monitored.** Only the GitHub Pages landing page
-(`olympusledgerorg.github.io/Olympus`) — Olympus's desktop app binds its
-Axum server to `127.0.0.1` only by design, so there's no other public HTTP
-endpoint to check today. Add a new entry under `sites:` in `.upptimerc.yml`
-if a second public deployment goes live.
+**What's monitored.** The [Olympus landing page](https://olympusledgerorg.github.io/Olympus/)
+and [public offline verifier / Build Week demo](https://olympusledgerorg.github.io/Olympus/verify/)
+are separate static availability checks. The verifier runs locally in the
+visitor's browser; uptime means that the page is reachable, not that an
+individual proof is valid or a ledger node is healthy. Olympus's desktop app
+binds its Axum server to `127.0.0.1` only by design and is not monitored here.
 
 ## 📄 License
 
